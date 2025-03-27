@@ -1,0 +1,19 @@
+{
+    "name": "bgs/distributions",
+    "description": "Handles product distributions.",
+    "type": "project",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "Bgs\\Distributions\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "BGS",
+            "email": "sitholblessinggodfrey@gmail.com"
+        }
+    ],
+    "minimum-stability": "alpha",
+    "require": {}
+}

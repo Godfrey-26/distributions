@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="key" content="<?=isset($_COOKIE['token']) ? $_COOKIE['token'] : 'guest';?>">
+    <meta name="username" content="<?=isset($_COOKIE['user']) ? $_COOKIE['user'] : 'guest';?>">
     <title>SPRL Distributions</title>
     <base href="/">
     <link rel="stylesheet" href="bootstrap/dist/css/bootstrap.css">
     <link rel="stylesheet" href="assets/custom/custom.css">
     <link rel="stylesheet" href="assets/fontawesome-free-6.2.1-web/css/all.css">
     <link rel="stylesheet" href="assets/fontawesome-free-6.2.1-web/css/all.min.css">
-
-
 </head>
 <body>
 <header class="p-3">
@@ -28,21 +28,21 @@
             
             <?php
            
-              if(isset($_SESSION['uid'])) 
+              if(isset($_COOKIE['user'])) 
               {
                 echo '<a class="ps-2 link-anchor pe-3" href="route/profile">
                 <i class="far fa-user-circle"></i>
-                <span class="fs-6 d-none-show">'.$_SESSION['name'].'</span>
+                <span class="fs-6 d-none-show">'.$_COOKIE['user'].'</span>
                 </a> 
                 <a class="ps-2 text-warning pe-3" href="logout"><i class="fa fa-sign-out"></i>
                 <span  class="accent fs-6 d-none-show">Logout</span>
                 </a>';
               }
-              else if(isset($_SESSION['aid']))
+              else if(isset($_COOKIE['admin']))
               {
                 echo '<a class="ps-2 link-anchor pe-3" href="route/profile">
                 <i class="far fa-user-circle"></i>
-                <span class="fs-6 d-none-show">'.$_SESSION['name'].'</span>
+                <span class="fs-6 d-none-show">'.$_COOKIE['admin'].'</span>
                 </a> 
                 <a class="ps-2 pe-3 accent" href="logout">
                 <i class="text-warning fa fa-sign-out"></i><span class="fs-6 d-none-show">Logout</span>

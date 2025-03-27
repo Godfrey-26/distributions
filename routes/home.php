@@ -1,3 +1,4 @@
+
 <div class="mt-5 my-3 p-3">
     
         <div class="row align-items-center justify-content-center">
@@ -26,9 +27,15 @@
                      </p>
                 </div>
                 <div class="card-footer border-0 bg-transparent text-end">
-                <a href="route/distribution" class="btn btn-outline-warning border-0"><i class="fa fa-truck"></i> Distribute Product</a>
+                <a href="route/products" class="btn btn-outline-warning border-0"><i class="fa fa-truck"></i> Distribute Product</a>
                 </div>
             </div>
         </div>
     
 </div>
+
+<script>
+    localStorage.user = JSON.stringify({
+        username: document.querySelector('meta[name="username"]').content, connection: false
+        });
+</script>

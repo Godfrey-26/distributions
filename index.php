@@ -1,18 +1,53 @@
 <?php
 //handling distributions of products
+/**
+ * type declaration
+ */
 declare(strict_types = 1);
+
+use Bgs\Distributions\classes\ApiCaller;
+
+ini_set('session.use_only_cookies', 1);
+// ini_set('session.cookie_httponly', 1);
+ini_set('session.use_strict_mode', 1);
+ini_set('session.cookie_samesite', 'Strict');
+
+require __DIR__.'/vendor/autoload.php';
+$apiCaller = new ApiCaller('https://api.sprl.local/factoryapi/');
+
+if(isset($_REQUEST['login'])){
+  //TODO here...
+  $data = ["username"=> htmlspecialchars($_REQUEST['username']), 'password'=>htmlspecialchars($_REQUEST['password'])];
+
+  require __DIR__.'/includes/authenticate.php';
+ 
+  setcookie($result['user'][0]['acc_type'], $result['user'][0]['username'], [
+    'expires'=> time() + 3600,
+    'path'=> '/',
+    'domain'=>'',
+    'secure'=>true,
+    'httponly'=>true,
+    'samesite'=> 'Strict'
+  ]); 
+
+  setcookie('token', $result['token'], [
+    'expires'=> time() + 3600,
+    'path'=> '/',
+    'domain'=>'',
+    'secure'=>true,
+    'httponly'=>true,
+    'samesite'=> 'Strict'
+  ]);
+  
+  header('Location: ../route/home');
+ 
+}
+
 
 /**
  * processing server request 
  */
 $uriDecode = explode('/', $_SERVER['REQUEST_URI']);
-
-/**
- * session start
- */
-session_start();
-
-
 
 /**
  * header
@@ -23,8 +58,8 @@ session_start();
 /**
  * routing
  */
-                  
- if(isset($_SESSION['uid']) || isset($_SESSION['aid']))
+            
+ if(isset($_COOKIE['user']))
  {
          if((string) $uriDecode[1] !== null || (string) $uriDecode[1] == 'route')
          {
@@ -54,6 +89,8 @@ session_start();
          }
      }
  } 
+ 
+
 
 /**
  * footer

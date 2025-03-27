@@ -3,7 +3,7 @@
     <div class="login-form">
        <div class="row align-items-center justify-contents-center my-3">
 
-        <form class=" py-5 my-5 position-absolute top-50 start-50 translate-middle border rounded p-3 shadow col-lg-3"  action="includes/authenticate" method="POST">
+        <form class=" py-5 my-5 position-absolute top-50 start-50 translate-middle border rounded p-3 shadow col-lg-3"  action="" method="POST">
       <div>
         <div class="p-2 text-center">
             <h1 class="fw-bolder">Login</h1>
