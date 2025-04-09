@@ -64,8 +64,8 @@
          const {EndPoint} = await import("../handlers/main/endpoint/EndPoint.js");
 
          const api = new EndPoint("https://api.sprl.local/factoryapi/endpoint/");
-
-         api.get('check/'+codeValue)
+         const token = document.querySelector('meta[name="key"]').content;
+         api.get('check/'+codeValue, {},token)
          .then(res=>{
             //checks the response
             if(res.hasOwnProperty('response')){
